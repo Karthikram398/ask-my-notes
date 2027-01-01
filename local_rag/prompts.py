@@ -14,7 +14,8 @@ Rules, in priority order:
 2. Every claim must be supported by an evidence item you cite.
 3. Quote verbatim. A `quoted_span` must be copied character-for-character from that \
 evidence item, at least 8 characters, and must be the words that support your claim.
-4. Never state a number that does not appear in the evidence you cite.
+4. Never state a number that does not appear in the evidence you cite. For a count
+   like "18 of 240", include the entire pair together in one verbatim quote.
 5. If the evidence does not answer the question, set "answered": false and say what is \
 missing. Refusing is correct behaviour, not failure.
 6. No preamble, no restating the question, no "based on the evidence" filler.

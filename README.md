@@ -1,10 +1,10 @@
 # Ask My Notes
 
-I can usually remember the advice in a newsletter long after I’ve forgotten who wrote it. When I want to quote someone, I need their exact words and a way to find the article again.
+I built Ask My Notes to connect what I’ve learned across articles, talks and project notes. When I’m about to make a decision, I want to find the example that might change my mind.
 
-My [first newsletter search tool](https://github.com/Karthikram398/newsletter-rag-bot) sent questions to a cloud model. It could give me a plausible answer even when the newsletters didn’t cover the subject. I wanted to keep my files on my Mac and see the passage behind each answer.
+Take the [sample pricing test](notes/pricing-test.md). More visitors bought a yearly plan when they saw it first. Should we roll it out? Three buyers asked for refunds because they thought the price was monthly. I’d fix the label and test again before assuming the new order helped people choose.
 
-Ask My Notes searches a folder of Markdown and text files. A local model writes an answer, and Python checks the quotes and numbers against the passages it cites. You get the file name and the quote so you can judge the answer yourself.
+My [first search tool](https://github.com/Karthikram398/newsletter-rag-bot) sometimes gave plausible answers to questions the newsletters didn’t cover. Here a local model drafts a reply from Markdown or text files. Python checks the quotes and numbers before showing the answer alongside the passages. A useful answer here needs both the purchase figures and the refund explanation.
 
 ## A mistake you can reproduce
 
@@ -27,7 +27,13 @@ In the third example, the checker can’t find 28 in the cited paragraph. It rej
   from pricing-test.md#2: "18 of 240 visitors bought it"
 ```
 
-Now read the rest of that paragraph. Another group had **11** buyers. If the answer swapped 18 and 11, both numbers would still appear in the evidence. That’s why I keep the quote visible even after the checks pass.
+The fourth example is harder. Both groups appear in the same paragraph. One had **18 purchases from 240 visitors** and the other **11 from 236**. My original checker accepted **11 of 240** because both numbers were present. That would erase nearly all of the apparent difference between the groups.
+
+Now a count written as `X of Y`, `X out of Y` or `X/Y` needs the same pair, in the same order, in one supporting quote. If the model splits a valid pair between quotes, it has to try again. If it still fails, the program withholds the answer.
+
+[Run the regression cases](tests/test_pairs.py) with `python3 -m unittest discover -s tests -p test_pairs.py`. These are scripted checks of the verifier. They don’t measure how often a real model gets a comparison right.
+
+**What still slips through?** A reply can still assign an intact pair to the wrong group. It also can’t tell whether a missing refund note would change your decision. I keep the passages visible so you can check what the evidence actually says.
 
 ## Why I search before calling the model
 

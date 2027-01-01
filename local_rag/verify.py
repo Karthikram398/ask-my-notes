@@ -4,6 +4,7 @@
    fails, the whole answer fails. Removing a bad citation would leave its claim behind.
 2. Every number written as digits must appear as a whole number in a cited chunk, so "12"
    can't be proved by "112" or "0.12".
+3. A count like "18 of 240" needs both values together in one quoted span.
 
 Both ideas came from studying the RAG examples in github.com/Shubhamsaboo/awesome-llm-apps.
 """
@@ -80,6 +81,18 @@ def number_present(token: str, haystack: str) -> bool:
         re.search(rf"(?<![A-Za-z0-9.,]){re.escape(form)}(?![A-Za-z0-9]|[.,]\d)", haystack, re.I)
         for form in _forms(token)
     )
+
+
+# Keep numerator and denominator together. Exclude decimals and longer slash dates.
+_INTEGER = r"(?:\d{1,3}(?:,\d{3})+|\d+)"
+_PAIR = re.compile(
+    rf"(?<![\w.,/])({_INTEGER})(?:\s+(?:out\s+)?of\s+|\s*/\s*)({_INTEGER})(?![\w/]|[.,]\d)"
+)
+
+
+def _pairs(normalized: str) -> set[tuple[str, str]]:
+    """Return explicit whole-number pairs, preserving order and ignoring grouping commas."""
+    return {(a.replace(",", ""), b.replace(",", "")) for a, b in _PAIR.findall(normalized)}
 
 
 @dataclass
@@ -160,5 +173,16 @@ def verify(
                 "P01",
                 unsupported_numbers=unsupported,
             )
+
+        required = _pairs(normalize(answer_text))
+        if required:
+            for citation in citations:
+                # A verbatim substring can still clip a leading or trailing digit.
+                # Check the boundaries in the original paragraph as well as the quote.
+                quoted = _pairs(normalize(citation.quoted_span))
+                required -= quoted & _pairs(normalized[citation.chunk_id])
+            if required:
+                missing = ", ".join(f"{a} of {b}" for a, b in sorted(required))
+                return Verdict(False, f"quote each count and total together: {missing}", "P01")
 
     return Verdict(True, "grounded", "", valid_citations=list(citations))

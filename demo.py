@@ -30,10 +30,13 @@ WRONG = {
 }
 FIXED = {**WRONG, "answer": "18 of 240 visitors bought the yearly plan [E1]."}
 
+SWAPPED = {**WRONG, "answer": "11 of 240 visitors bought the yearly plan [E1]."}
+
 CASES = [
     ("The notes don't cover it", "What is the capital of Burkina Faso?", []),
     ("The notes cover it", "Why did people stop at the photo step?", [GOOD]),
     ("The model gets a number wrong", "How many visitors bought the yearly plan?", [WRONG, FIXED]),
+    ("The model mixes up two groups", "How many visitors bought the yearly plan?", [SWAPPED, FIXED]),
 ]
 
 
