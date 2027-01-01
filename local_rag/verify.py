@@ -6,7 +6,7 @@
    can't be proved by "112" or "0.12".
 3. A count like "18 of 240" needs both values together in one quoted span.
 
-Both ideas came from studying the RAG examples in github.com/Shubhamsaboo/awesome-llm-apps.
+The first two checks grew out of studying the RAG examples in github.com/Shubhamsaboo/awesome-llm-apps.
 """
 from __future__ import annotations
 
