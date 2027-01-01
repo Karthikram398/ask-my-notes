@@ -71,7 +71,7 @@ One bad quote rejects the whole answer. I first thought about deleting just the 
 
 ## What I tried before this
 
-I had Claude Code read 26 RAG examples in [awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps), without running them, and asked one thing of each idea: is it worth the wait on my Mac? One model call took 40 to 60 seconds with the model I had then, Qwen3.8-27B. Searching my whole library took under two.
+I had an AI coding tool read 26 RAG examples in [awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps), without running them, and asked one thing of each idea: is it worth the wait on my Mac? One model call took 40 to 60 seconds with the model I had then, Qwen3.8-27B. Searching my whole library took under two.
 
 | Idea | Did I keep it? | Why |
 | --- | --- | --- |
@@ -120,7 +120,7 @@ python3 -m unittest discover -s tests
 | Model | Any OpenAI-compatible local server. I ran Qwen on llama.cpp |
 | Search | BM25 keyword search |
 | Diagram | [Excaliflow](https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/advanced_llm_apps/excaliflow), editable [source](docs/workflow.excalidraw) |
-| Building it | Claude Code wrote most of the code. I chose what to keep, what to drop and what counts as a pass |
+| Building it | AI coding tools wrote most of the code. I chose what to keep, what to drop and what counts as a pass |
 
 ## Where things are
 
