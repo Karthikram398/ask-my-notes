@@ -35,6 +35,10 @@ Now a count written as `X of Y`, `X out of Y` or `X/Y` needs the same pair, in t
 
 **What still slips through?** A reply can still assign an intact pair to the wrong group. It also can’t tell whether a missing refund note would change your decision. I keep the passages visible so you can check what the evidence actually says.
 
+## What happens when search gets it right?
+
+I [tested two-number lookups on a larger library](benchmark/LIBRARY.md). In 48 constructed comparisons, keyword search found both source sentences every time within a 128-token budget. Qwen matched them to the right clues 33 times. That made me want to see the two sentences side by side before trusting a summary.
+
 ## Is semantic search worth adding?
 
 I [compared keyword, semantic and hybrid search](benchmark/README.md) on the same fictional notes. For 16 answerable questions, keyword search returned all the evidence I marked as necessary in the top two results 8 times, MiniLM 14 times and their combination 13 times. On questions needing two passages, all three scored 2 out of 4, with different misses.
