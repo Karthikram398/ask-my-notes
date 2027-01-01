@@ -1,0 +1,55 @@
+{
+  "rows": [
+    {
+      "kind": "in",
+      "question": "How should the examples in an LLM agent eval set be sourced?",
+      "answered": true,
+      "citations": 5,
+      "llm_calls": 1,
+      "seconds": 65.51,
+      "code": "",
+      "top_score": 4.841413497924805
+    },
+    {
+      "kind": "in",
+      "question": "What makes a good north star metric?",
+      "answered": true,
+      "citations": 5,
+      "llm_calls": 1,
+      "seconds": 60.03,
+      "code": "",
+      "top_score": 6.283895969390869
+    },
+    {
+      "kind": "in",
+      "question": "When does LLM-as-judge fail, and what do you do about it?",
+      "answered": true,
+      "citations": 8,
+      "llm_calls": 1,
+      "seconds": 62.34,
+      "code": "",
+      "top_score": 5.710455894470215
+    },
+    {
+      "kind": "out",
+      "question": "What is the capital of Burkina Faso?",
+      "answered": false,
+      "citations": 0,
+      "llm_calls": 0,
+      "seconds": 4.01,
+      "code": "P09",
+      "top_score": -10.992622375488281
+    },
+    {
+      "kind": "out",
+      "question": "How do I change the oil filter on a 1998 Toyota Hilux?",
+      "answered": false,
+      "citations": 0,
+      "llm_calls": 0,
+      "seconds": 3.06,
+      "code": "P09",
+      "top_score": -7.693354606628418
+    }
+  ],
+  "failures": []
+}
