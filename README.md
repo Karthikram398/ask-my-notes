@@ -35,6 +35,12 @@ Now a count written as `X of Y`, `X out of Y` or `X/Y` needs the same pair, in t
 
 **What still slips through?** A reply can still assign an intact pair to the wrong group. It also can’t tell whether a missing refund note would change your decision. I keep the passages visible so you can check what the evidence actually says.
 
+## Is semantic search worth adding?
+
+I [compared keyword, semantic and hybrid search](benchmark/README.md) on the same fictional notes. For 16 answerable questions, keyword search returned all the evidence I marked as necessary in the top two results 8 times, MiniLM 14 times and their combination 13 times. On questions needing two passages, all three scored 2 out of 4, with different misses.
+
+The semantic model also returned candidates for all four questions the notes couldn’t answer. I’d test whether those results lead to unsupported claims before changing the app. You can replay the rankings with `python3 -BS -m benchmark.run --details`. The replay uses saved similarity scores and never calls a model.
+
 ## Why I search before calling the model
 
 In a [five-question run](results/five-question-run.json) on my private collection, the three questions the system answered took 60 to 66 seconds each. The two it declined took about three to four seconds each and never reached the model.

@@ -1,0 +1,22 @@
+[
+  ["literal", "How many visitors bought the yearly plan?", ["pricing-test.md#2"]],
+  ["literal", "Why did three buyers ask for a refund?", ["pricing-test.md#3"]],
+  ["literal", "What did mechanics want the evening before?", ["weekly-review.md#3"]],
+  ["literal", "How many people stopped at the photo step?", ["onboarding-interviews.md#2"]],
+  ["literal", "What change in repairs booked was linked to a school event?", ["weekly-review.md#2"]],
+  ["literal", "What did a person on the bus want to know about the repair price?", ["onboarding-interviews.md#3"]],
+  ["paraphrase", "Did putting the annual subscription at the top increase purchases?", ["pricing-test.md#2"]],
+  ["paraphrase", "What confused customers about billing frequency?", ["pricing-test.md#3"]],
+  ["paraphrase", "What caused the service delays?", ["weekly-review.md#3"]],
+  ["paraphrase", "Why abandon booking when asked to upload an image?", ["onboarding-interviews.md#2"]],
+  ["paraphrase", "Could the appointment surge be temporary?", ["weekly-review.md#2"]],
+  ["paraphrase", "How could we give a preliminary estimate without a picture?", ["onboarding-interviews.md#3"]],
+  ["multiple", "How did yearly plan sales compare and what were the refund reasons?", ["pricing-test.md#2", "pricing-test.md#3"]],
+  ["multiple", "How common was the photo obstacle and what change could address it?", ["onboarding-interviews.md#2", "onboarding-interviews.md#3"]],
+  ["multiple", "Why did bookings increase while some repairs were delayed?", ["weekly-review.md#2", "weekly-review.md#3"]],
+  ["multiple", "What is the evidence for changing both the pricing label and the photo requirement?", ["pricing-test.md#3", "onboarding-interviews.md#2"]],
+  ["missing", "What was the yearly subscription price in dollars?", []],
+  ["missing", "Which bike part was missing?", []],
+  ["missing", "Which school hosted the event?", []],
+  ["missing", "What was the average customer lifetime value?", []]
+]
